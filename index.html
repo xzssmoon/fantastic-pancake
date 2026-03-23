@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Korgat | Telegram Гарант</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0e18;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141a2a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3a5e;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / hero */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .logo {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #FFFFFF 0%, #a0b8ff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            color: #9aa7c7;
+            margin-top: 8px;
+        }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 28px 0 16px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .badge i {
+            margin-right: 8px;
+            color: #6c8eff;
+        }
+
+        /* sections general */
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            color: #8e9bc2;
+            max-width: 700px;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .grid-2col > div {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* cards / stats */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin: 32px 0 20px;
+            justify-content: center;
+        }
+        .stat-card {
+            background: rgba(20, 26, 42, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 28px 32px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            flex: 1;
+            min-width: 180px;
+        }
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #b6ccff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #b9c3e6;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* steps */
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 32px;
+        }
+        .step-item {
+            background: rgba(12, 17, 29, 0.7);
+            border-radius: 28px;
+            padding: 20px 24px;
+            flex: 1;
+            min-width: 160px;
+            border: 1px solid rgba(108, 142, 255, 0.2);
+            transition: all 0.2s;
+        }
+        .step-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #6c8eff;
+            margin-bottom: 12px;
+        }
+        .step-text {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* contacts grid */
+        .contacts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 32px 0 24px;
+        }
+        .contact-card {
+            background: rgba(20, 26, 44, 0.8);
+            border-radius: 28px;
+            padding: 20px 24px;
+            flex: 1;
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.06);
+            text-decoration: none;
+            color: #eef2ff;
+        }
+        .contact-card i {
+            font-size: 2rem;
+            color: #6c8eff;
+        }
+        .contact-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .contact-info p {
+            font-size: 0.85rem;
+            color: #8d9bca;
+        }
+        .contact-card:hover {
+            background: #1f2742;
+            border-color: #6c8eff;
+            transform: translateY(-2px);
+        }
+
+        /* wallet */
+        .wallet-box {
+            background: linear-gradient(135deg, #0f1424, #0a0e1c);
+            border-radius: 32px;
+            padding: 32px;
+            margin: 40px 0 20px;
+            border: 1px solid rgba(108, 142, 255, 0.3);
+            word-break: break-all;
+        }
+        .wallet-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8f9ed4;
+            margin-bottom: 12px;
+        }
+        .wallet-address {
+            font-family: monospace;
+            font-size: 1.1rem;
+            background: #03060e;
+            padding: 16px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #2c3550;
+            color: #cbd5ff;
+        }
+        .copy-btn {
+            background: #1f2a48;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .copy-btn:hover {
+            background: #2e3c66;
+        }
+
+        /* footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            color: #6a759b;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero {
+                padding: 40px 0 30px;
+            }
+            .logo {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2.4rem;
+            }
+            .step-item {
+                min-width: 100%;
+            }
+            .contact-card {
+                min-width: 100%;
+            }
+        }
+
+        button, .contact-card {
+            cursor: pointer;
+        }
+        .highlight {
+            color: #6c8eff;
+        }
+        hr {
+            border-color: rgba(255,255,255,0.05);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <div class="logo">Korgat</div>
+        <div class="tagline">Telegram Гарант</div>
+        <div class="badge-row">
+            <span class="badge"><i class="fas fa-shield-alt"></i> Безопасные сделки</span>
+            <span class="badge"><i class="fas fa-percent"></i> Комиссия 1%</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Кто такой гарант? -->
+    <section>
+        <h2 class="section-title">Кто такой гарант?</h2>
+        <p class="section-sub">Гарант — это физическое лицо, компания или организация, которые официально подтверждают выполнение обязательств одной стороны перед другой. Проведено более 3700+ успешных сделок.</p>
+        
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number">3.7k+</div>
+                <div class="stat-label">Сделок</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Выплат</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Навигация (ссылки) -->
+    <section>
+        <h2 class="section-title">Навигация</h2>
+        <div class="contacts-grid">
+            <a href="https://t.me/korgat_news" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <i class="fab fa-telegram"></i>
+                <div class="contact-info">
+                    <h4>Новостной канал</h4>
+                    <p>@korgat_news</p>
+                </div>
+            </a>
+            <a href="https://t.me/adp_tgkorgat" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <i class="fas fa-plug"></i>
+                <div class="contact-info">
+                    <h4>Адаптер</h4>
+                    <p>@adp_tgkorgat</p>
+                </div>
+            </a>
+            <a href="https://t.me/repkorgat" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <i class="fas fa-star"></i>
+                <div class="contact-info">
+                    <h4>Отзывы</h4>
+                    <p>@repkorgat</p>
+                </div>
+            </a>
+            <a href="https://t.me/korgat" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <i class="fas fa-user-circle"></i>
+                <div class="contact-info">
+                    <h4>Личный контакт</h4>
+                    <p>@korgat</p>
+                </div>
+            </a>
+            <a href="https://t.me/korgat?start=gift" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <i class="fas fa-gift"></i>
+                <div class="contact-info">
+                    <h4>Gifts | Подарок от меня</h4>
+                    <p>🎁 telegram</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Гарант сделок + комиссия -->
+    <section>
+        <h2 class="section-title">Гарант сделок</h2>
+        <p class="section-sub">Безопасность ваших активов — мой главный приоритет. Работаю честно и быстро.</p>
+        <div class="badge-row" style="justify-content: flex-start; margin-top: 0;">
+            <span class="badge"><i class="fas fa-check-circle"></i> Комиссия — 1%</span>
+        </div>
+    </section>
+
+    <!-- Как проходят сделки -->
+    <section>
+        <h2 class="section-title">Как проходят сделки</h2>
+        <div class="steps">
+            <div class="step-item"><div class="step-num">1</div><div class="step-text">Договариваетесь о сделке</div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-text">Пишете гаранту @korgat</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text">Покупатель переводит оплату</div></div>
+            <div class="step-item"><div class="step-num">4</div><div class="step-text">Продавец передает товар</div></div>
+            <div class="step-item"><div class="step-num">5</div><div class="step-text">Гарант выплачивает средства</div></div>
+        </div>
+    </section>
+
+    <!-- Кошелек -->
+    <section style="border-bottom: none;">
+        <h2 class="section-title">Кошелек</h2>
+        <div class="wallet-box">
+            <div class="wallet-label"><i class="fas fa-wallet"></i> Адрес для переводов (USDT / TON)</div>
+            <div class="wallet-address" id="walletAddress">UQB7HVHx9vg2MHzL5IYUowbBcDVM-mOwy-9RPeFQU3S0gisQ</div>
+            <button class="copy-btn" id="copyWalletBtn"><i class="far fa-copy"></i> Копировать адрес</button>
+            <p style="font-size: 0.75rem; margin-top: 16px; color:#6a789e;">* Используйте только после согласования с гарантом</p>
+        </div>
+        <!-- дополнительно добавим предупреждение о безопасности, но дизайн как в оригинале -->
+    </section>
+</div>
+
+<div class="footer">
+    <div class="container">
+        <p>© 2025 Korgat — Telegram Гарант. Все сделки защищены.</p>
+        <p style="margin-top: 8px;">⚡️ Честный сервис | 24/7 поддержка</p>
+    </div>
+</div>
+
+<script>
+    // точный кошелек, как на оригинальном сайте (скопировано из контента)
+    const walletAddr = "UQB7HVHx9vg2MHzL5IYUowbBcDVM-mOwy-9RPeFQU3S0gisQ";
+    const copyBtn = document.getElementById('copyWalletBtn');
+    const walletSpan = document.getElementById('walletAddress');
+    if(walletSpan) walletSpan.innerText = walletAddr;
+
+    copyBtn?.addEventListener('click', () => {
+        navigator.clipboard.writeText(walletAddr).then(() => {
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Скопировано!';
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+            }, 2000);
+        }).catch(() => {
+            alert('Не удалось скопировать, выделите адрес вручную');
+        });
+    });
+
+    // добавлено лёгкое оживление: открытие ссылок в telegram с проверкой
+    // но все a уже имеют target="_blank"
+    // дополнительно для эстетики: эффект появления шагов
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.step-item, .contact-card, .stat-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(12px)';
+        el.style.transition = 'opacity 0.4s ease, transform 0.3s ease';
+        observer.observe(el);
+    });
+    // также покажем сразу элементы, которые видны при загрузке
+    setTimeout(() => {
+        document.querySelectorAll('.step-item, .contact-card, .stat-card').forEach(el => {
+            if(el.getBoundingClientRect().top < window.innerHeight - 100) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }
+        });
+    }, 100);
+</script>
+</body>
+</html>
